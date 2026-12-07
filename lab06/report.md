@@ -3,7 +3,7 @@
 ## 0. Setup
 - Model for Tasks 1-7: the CNN from Lab 3, trained on CPU (PyTorch). Dataset: Fashion-MNIST (55,000 training / 5,000 validation images, as in Lab 3).
 - Pipeline: `lab06/src/task1_pipeline.py`, shared training code in `lab06/src/engine.py`, configuration in `lab06/config.yaml`. Task scripts: `task2_profile.py` ... `task7_resume.py`; `run_all.py` runs them in order.
-- Results: `lab06/results/` (tables as `task*.txt`, plots as `task*.png`). Checkpoints: `lab06/checkpoints/<run>/` (`best.pt`, `last.pt`, `config.yaml`, `history.json`; not committed). MLflow runs: `lab06/mlruns/`.
+- Results: `lab06/results/` (tables as `task*.txt`, plots as `task*.png`). Checkpoints: `lab06/checkpoints/<run>/` (`best.pt`, `last.pt`, `config.yaml`, `history.json`). MLflow runs: `lab06/mlruns/`.
 - All studies use the same seed; each configuration was run once.
 - Individual project (Task 8): recognising Naruto hand signs (13 classes) from webcam images.
 
@@ -12,7 +12,7 @@
 - Each run logs parameters, per-epoch metrics and artifacts to MLflow (`lab06/mlruns/`; open with `mlflow ui --backend-store-uri lab06/mlruns`). Checkpoints (`best.pt`, `last.pt`) and `history.json` are saved per run.
 - Config of the base run (`task1_cnn`): seed 42, CPU with 4 threads, CNN, batch size 128, `num_workers` 0, Adam with lr 0.001, no scheduler, 5 epochs, `weight_decay` 0, checkpoint saved every epoch.
 - Command: `python src/task1_pipeline.py` (options: `--config`, `--run-name`, `--resume`, `--stop-after`). All later tasks reuse the same pipeline and change only the config values (batch size, workers, optimizer, scheduler, accumulation steps).
-- The final validation accuracy of the `task1_cnn` run is `89.88`%.
+- The final validation accuracy of the `task1_cnn` run is 89.88%.
 
 ## 2. Profile of one epoch (Task 2)
 `torch.profiler`, one epoch, CNN, batch 128, `num_workers=0`, CPU.
@@ -113,14 +113,18 @@ CNN, 6 epochs, cosine scheduler. One uninterrupted run compared with a run inter
 - An exact match suggests that the model, optimizer and scheduler state (and the data order) were restored correctly; I did not inspect everything stored in the checkpoint.
 
 ## 8. Individual project proposal (Task 8)
-- Proposal document: `lab06/proposal.docx` (one page: problem, dataset, success metric, deployment constraints, planned optimization, student name and ID). `[CHECK: add the commit hash after committing]`
+- Proposal document: `lab06/proposal.docx` (one page: problem, dataset, success metric, deployment constraints, planned optimization, student name and ID). Commit: `be1d68e`.
 - **Problem:** classify Naruto hand signs from webcam images into 13 classes: bird, boar, dog, dragon, hare, horse, monkey, ox, ram, rat, snake, tiger, zero.
 - **Deployment constraints:** latency <= 50 ms and model size <= 5 MB (CPU, batch 1).
-- **Planned optimization:** `[CHECK: copy from proposal.docx: pruning, distillation or quantization]`.
+- **Planned optimization:** structured pruning (remove the least important filters, fine-tune after each step), then int8 quantization of the weights. The proposal expects quantization to bring the model under 5 MB.
+- **Success metric (proposal):** test accuracy >= 90% and macro F1 >= 0.90 (13 classes including "unknown"), with at most 2 pp accuracy loss after compression. The current baseline (test accuracy 0.779, macro F1 0.732) is below this target.
 
 ![Dataset samples](results/samples.png)
 
 ### Baseline model for the project
+
+Note: the proposal planned a pretrained MobileNetV2 as the baseline; the baseline trained so far is a smaller CNN with 2,240,525 parameters (8.78 MB).
+
 Data preparation and splits: `lab06/src/prepare_data.py`, `lab06/data/processed/splits.csv`. Baseline training: `lab06/src/train_baseline.py`. Summary metrics in `lab06/metrics.json`.
 
 | Model | Params | Size, MB | Latency, ms (CPU, batch 1) | Val acc | Val macro F1 | Test acc | Test macro F1 |
