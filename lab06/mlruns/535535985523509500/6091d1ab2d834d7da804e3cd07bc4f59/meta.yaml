@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/Daniy/Desktop/ml-systems-labs/lab06/mlruns/535535985523509500/6091d1ab2d834d7da804e3cd07bc4f59/artifacts
+end_time: 1795386964560
+entry_point_name: ''
+experiment_id: '535535985523509500'
+lifecycle_stage: active
+run_id: 6091d1ab2d834d7da804e3cd07bc4f59
+run_name: task5_sgd_cosine
+run_uuid: 6091d1ab2d834d7da804e3cd07bc4f59
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795386761506
+status: 3
+tags: []
+user_id: Daniy

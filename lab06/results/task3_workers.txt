@@ -1,0 +1,13 @@
+Task 3: model=CNN, batch=128, device=cpu
+
+| num_workers | loader-only, s | train epoch, s | samples/s | loader / epoch, % |
+|---|---|---|---|---|
+| 0 | 6.6 | 16.8 | 3281 | 39 |
+| 1 | 7.8 | 11.9 | 4613 | 65 |
+| 2 | 3.6 | 13.1 | 4201 | 27 |
+| 4 | 1.8 | 13.7 | 4017 | 14 |
+| 8 | 1.6 | 13.2 | 4160 | 12 |
+
+Fastest epoch: num_workers=1 (11.9s, 4613 samples/s).
+With num_workers=0 loading alone takes 39% of the epoch time.
+At the best setting loading is much faster than the epoch: compute (forward/backward) is the bottleneck, more workers do not help.

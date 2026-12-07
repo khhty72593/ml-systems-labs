@@ -1,0 +1,25 @@
+{
+  "classes": [
+    "bird",
+    "boar",
+    "dog",
+    "dragon",
+    "hare",
+    "horse",
+    "monkey",
+    "ox",
+    "ram",
+    "rat",
+    "snake",
+    "tiger",
+    "zero"
+  ],
+  "center_crop": true,
+  "params": 2240525,
+  "size_mb": 8.775327682495117,
+  "latency_ms": 17.766050000091127,
+  "val_acc": 0.8518518518518519,
+  "val_macro_f1": 0.8401659570285609,
+  "test_acc": 0.7790697674418605,
+  "test_macro_f1": 0.7324471425745538
+}

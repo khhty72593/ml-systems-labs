@@ -1,0 +1,8 @@
+Task 2: one profiled epoch, model=CNN, batch=128, num_workers=0, device=cpu
+
+| phase | time, ms | share, % |
+|---|---|---|
+| data_loading | 12443 | 51.0 |
+| forward | 4934 | 20.2 |
+| backward | 5854 | 24.0 |
+| optimizer_step | 1191 | 4.9 |

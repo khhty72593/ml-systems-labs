@@ -1,0 +1,33 @@
+# Lab 6: single config object that drives every training run.
+experiment_name: lab06
+seed: 42
+device: cpu            # cpu | cuda | auto
+num_threads: 4
+model: CNN             # MLP | CNN | Attention  -> put your BEST model from Lab 3 here
+
+data:
+  batch_size: 128
+  num_workers: 0
+  val_size: 5000       # 55000 train / 5000 val, like in Lab 3
+
+train:
+  epochs: 5
+  accum_steps: 1       # gradient accumulation (1 = off)
+  optimizer:
+    name: adam         # adam | sgd
+    lr: 0.001
+    momentum: 0.9      # used by sgd only
+    weight_decay: 0.0
+  scheduler:
+    name: none         # none | step | cosine | plateau
+    step_size: 3       # StepLR
+    gamma: 0.5         # StepLR
+    factor: 0.5        # ReduceLROnPlateau
+    patience: 1        # ReduceLROnPlateau
+
+checkpoint:
+  dir: checkpoints
+  save_every: 1        # save last.pt every N epochs
+
+mlflow:
+  tracking_dir: mlruns

@@ -1,0 +1,39 @@
+Individual Project Proposal: Naruto Hand Seal and Jutsu Recognition on a Small Device
+
+Student: [Danyil Lazariev] ID: [72593]
+
+1. Problem
+
+I want to build a system that recognizes the 12 hand seals from the Naruto anime and then recognizes a technique (jutsu) from a sequence of seals. A user shows the seals to a webcam, and the program says which seal it sees and, at the end of the sequence, which jutsu it is. The system must run on a weak device without a GPU, so the model has to be small and fast.
+
+2. Dataset
+
+I will use public Naruto hand seal datasets: "naruto_handsigns" from Roboflow Universe (12 classes, CC BY 4.0) and the Naruto Hand Sign dataset from Kaggle (about 2,100 images). I will add an "unknown" class (background and blurry frames between seals). If there is not enough data, I will record extra images with my own webcam. Images will be resized to 128×128 RGB.
+
+3. Success Metric
+
+Seal classification: test accuracy of at least 90% and macro-F1 of at least 0.90 (13 classes including "unknown"), with an accuracy drop of at most 2 percentage points after compression.
+Jutsu recognition: at least 80% correct in a live webcam test with 5 different jutsu.
+
+4. Deployment Constraints
+
+Latency of 50 ms or less per frame, measured on CPU with batch size 1.
+Model size of 5 MB or less.
+No GPU and no internet.
+
+5. Baseline Model
+
+MobileNetV2 pretrained on ImageNet and fine-tuned on the seal dataset. It has about 3.5 million parameters (about 14 MB in fp32). I will measure its accuracy, size, and latency before compression.
+
+6. Planned Optimization
+
+Structured pruning: remove the least important filters and fine-tune after each step. This makes the model faster on CPU, not only smaller.
+Quantization: convert weights from fp32 to int8. This makes the model about 4 times smaller and should bring it under 5 MB.
+
+7. Jutsu Recognition
+
+The model predicts a seal for every frame. A seal is accepted only if it is predicted with high confidence for several frames in a row. The program ignores "unknown" frames and repeated seals, collects the accepted seals into a sequence, and compares it with a dictionary of jutsu (for example, Fireball Jutsu: Snake, Ram, Monkey, Boar, Horse, Tiger).
+
+8. How I Will Check Results
+
+One table comparing the baseline, pruned, quantized, and pruned + quantized models: accuracy, macro-F1, size in MB, and CPU latency in ms. All experiments use a fixed random seed.

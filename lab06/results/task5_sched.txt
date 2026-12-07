@@ -1,0 +1,9 @@
+Task 5: model=CNN, 10 epochs per run, batch=128
+Adam lr=0.001, SGD lr=0.05 momentum=0.9
+
+| run | optimizer | scheduler | final train loss | final val acc | best val acc | test acc | lr in last epoch |
+|---|---|---|---|---|---|---|---|
+| adam_step | adam | step | 0.2200 | 0.9082 | 0.9082 | 0.9023 | 0.00013 |
+| adam_cosine | adam | cosine | 0.2140 | 0.9064 | 0.9064 | 0.9026 | 0.00002 |
+| adam_plateau | adam | plateau | 0.2108 | 0.9104 | 0.9104 | 0.9058 | 0.00100 |
+| sgd_cosine | sgd | cosine | 0.1560 | 0.9118 | 0.9118 | 0.9154 | 0.00122 |

@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/Daniy/Desktop/ml-systems-labs/lab06/mlruns/535535985523509500/ebefca60ea7f4d1db1d68a11116d8c28/artifacts
+end_time: 1795387097741
+entry_point_name: ''
+experiment_id: '535535985523509500'
+lifecycle_stage: active
+run_id: ebefca60ea7f4d1db1d68a11116d8c28
+run_name: task6_bs256_acc1
+run_uuid: ebefca60ea7f4d1db1d68a11116d8c28
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795387001187
+status: 3
+tags: []
+user_id: Daniy

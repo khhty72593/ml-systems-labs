@@ -1,0 +1,12 @@
+Task 7: model=CNN, 6 epochs, cosine scheduler
+
+| epoch | train loss (full) | train loss (resumed) | val acc (full) | val acc (resumed) | |val acc diff| |
+|---|---|---|---|---|---|
+| 1 | 0.5346 | 0.5346 | 0.8642 | 0.8642 | 0.0000 |
+| 2 | 0.3497 | 0.3497 | 0.8772 | 0.8772 | 0.0000 |
+| 3 | 0.3034 | 0.3034 | 0.8876 | 0.8876 | 0.0000 |
+| 4 | 0.2789 | 0.2789 | 0.8922 | 0.8922 | 0.0000 |
+| 5 | 0.2614 | 0.2614 | 0.8940 | 0.8940 | 0.0000 |
+| 6 | 0.2502 | 0.2502 | 0.8976 | 0.8976 | 0.0000 |
+
+Interrupted after epoch 3, resumed from last.pt. Max |train loss diff| = 0.000000, max |val acc diff| = 0.000000. Test acc: full = 0.8947, resumed = 0.8947.

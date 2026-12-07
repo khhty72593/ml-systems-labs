@@ -1,0 +1,8 @@
+Task 6: model=CNN, 5 epochs
+
+| run | batch | accumulation | effective batch | final train loss | final val acc | test acc |
+|---|---|---|---|---|---|---|
+| bs256_acc1 | 256 | 1 | 256 | 0.2943 | 0.8884 | 0.8879 |
+| bs64_acc4 | 64 | 4 | 256 | 0.2943 | 0.8882 | 0.8878 |
+
+bs256 vs bs64x4: max |val acc difference| over epochs = 0.0016, max |train loss difference| = 0.0004. Small differences are expected: the batches contain different samples, but each gradient step uses the same effective batch size.

@@ -1,0 +1,11 @@
+Task 4: model=CNN, 5 epochs, optimizer=adam
+
+| batch size | throughput, samples/s | peak memory, MB | val acc (epoch 5) | test acc |
+|---|---|---|---|---|
+| 32 | 2267 | 451 | 0.9028 | 0.9019 |
+| 64 | 2325 | 452 | 0.9054 | 0.9000 |
+| 128 | 2692 | 362 | 0.8988 | 0.8951 |
+| 256 | 2303 | 368 | 0.8884 | 0.8879 |
+| 512 | 2887 | 253 | 0.8786 | 0.8761 |
+
+Peak memory on CPU is the largest resident set size (RSS) of the process, so it includes Python and PyTorch overhead.

@@ -1,0 +1,50 @@
+{
+  "model": "MobileNetV2 (ImageNet-pretrained), fine-tuned baseline, input 128x128",
+  "dataset": "Kaggle Pure Naruto Hand Sign dataset (train/test from Kaggle, val = last 15% of each train class)",
+  "task": "hand seal classification",
+  "classes": [
+    "bird",
+    "boar",
+    "dog",
+    "dragon",
+    "hare",
+    "horse",
+    "monkey",
+    "ox",
+    "ram",
+    "rat",
+    "snake",
+    "tiger",
+    "zero"
+  ],
+  "seed": 42,
+  "train_samples": 1835,
+  "val_samples": 324,
+  "test_samples": 86,
+  "accuracy": 0.7790697674418605,
+  "macro_f1": 0.7324471425745538,
+  "val_accuracy": 0.8518518518518519,
+  "val_macro_f1": 0.8401659570285609,
+  "params": 2240525,
+  "size_mb": 8.775327682495117,
+  "latency_ms_cpu_batch1": 17.766050000091127,
+  "center_crop": true,
+  "training": {
+    "epochs": 10,
+    "batch_size": 32,
+    "lr": 0.0003,
+    "optimizer": "Adam",
+    "scheduler": "CosineAnnealingLR",
+    "label_smoothing": 0.1,
+    "threads": 4
+  },
+  "constraints": {
+    "latency_ms_max": 50,
+    "size_mb_max": 5,
+    "meets_latency": true,
+    "meets_size": false
+  },
+  "splits_csv_sha256": "4a993315470df9b98db297b9431bb3528f0fe381e5e3fdf551ea28d7fd55cc77",
+  "source_results_file": "baseline_v2_results.json",
+  "date": "2026-12-07"
+}
